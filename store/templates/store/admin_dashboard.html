@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - AutoParts Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin_base.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_dashboard.css' %}">
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 Admin Panel</h2>
+                <p>Welcome, {{ admin_username }}</p>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="{% url 'admin_dashboard' %}" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'admin_products' %}" class="menu-item">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="{% url 'admin_orders' %}" class="menu-item">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Orders</span>
+                </a>
+            </div>
+
+            <a href="{% url 'admin_logout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Total Products</h3>
+                    <div class="stat-value">{{ total_products }}</div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Total Orders</h3>
+                    <div class="stat-value">{{ total_orders }}</div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Pending Orders</h3>
+                    <div class="stat-value">{{ pending_orders }}</div>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Total Users</h3>
+                    <div class="stat-value">{{ total_users }}</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Quick Actions</h2>
+                <p style="color: #7f8c8d;">Use the sidebar to navigate to Products or Orders management.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

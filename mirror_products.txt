@@ -1,0 +1,27 @@
+Total mirror products: 5
+
+ID: 1
+Name: Honda civic 2021 model side mirror
+Category: [sideMirrorLeft]
+Stock: 47
+--------------------------------------------------
+ID: 28
+Name: Toyota Corolla Side Mirror - Retech Xli, Gli, Altis 2014-2024 TYC TWN
+Category: [sideMirrorLeft]
+Stock: 2
+--------------------------------------------------
+ID: 40
+Name: Toyota Fortuner 2021-23 Side Mirror
+Category: [sideMirrorLeft]
+Stock: 12
+--------------------------------------------------
+ID: 41
+Name: SIDE MIRROR  FOR HONDA CITY (2008-2018) Left
+Category: [sideMirrorLeft]
+Stock: 12
+--------------------------------------------------
+ID: 42
+Name: Right SIDE MIRROR FOR HONDA CITY (2008-2018) 
+Category: [sideMirrorRight]
+Stock: 54
+--------------------------------------------------

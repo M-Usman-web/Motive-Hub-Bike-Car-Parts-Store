@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - AutoParts Hub</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="{% static 'cart.css' %}">
+    <link rel="stylesheet" href="{% static 'checkout.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="{% static 'bg.png' %}" alt="AutoParts Hub "><span class="logo-text">Auto Parts Hub</span>
+        </div>
+        <div class="nav-right">
+            <div class="parts-nav">
+                <a href="{% url 'home' %}" class="parts-pill">All Parts</a>
+                <a href="{% url 'car_landing' %}" class="parts-pill">Car Parts</a>
+                <a href="{% url 'bike_parts' %}" class="parts-pill">Bike Parts</a>
+                <a href="{% url 'about_us' %}" class="parts-pill">About Us</a>
+            </div>
+            <a href="{% url 'contact' %}" class="parts-pill">Contact</a>
+            <div class="cart-dropdown">
+                <a href="{% url 'cart_detail' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    {% if cart_count > 0  %}
+                    <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+            </div>
+            <a href="{% url 'login' %}"><img src="{% static 'profile.png' %}" alt="Profile" class="profile-icon"></a>
+        </div>
+    </div>
+
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <h2>Shipping Information</h2>
+            <form method="POST" action="{% url 'checkout' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="customer_name">Full Name *</label>
+                    <input type="text" id="customer_name" name="customer_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer_phone">Phone Number *</label>
+                    <input type="tel" id="customer_phone" name="customer_phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer_email">Email Address (Optional)</label>
+                    <input type="email" id="customer_email" name="customer_email">
+                </div>
+
+                <div class="form-group">
+                    <label for="shipping_address">Shipping Address *</label>
+                    <textarea id="shipping_address" name="shipping_address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" required>
+                </div>
+
+                <div class="payment-ui">
+                    <div class="payment-ui-header">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Select Payment Method</span>
+                    </div>
+                    <div class="payment-ui-subtitle">Choose your preferred payment option</div>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="card" required>
+                            <span class="payment-option-content">
+                                <span class="payment-option-title card">
+                                    <i class="fas fa-credit-card card-icon"></i> Pay by Card
+                                </span>
+                                <span class="payment-option-desc">Credit / Debit Card, UPI, Net Banking</span>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="cod" class="cod-radio" required>
+                            <span class="payment-option-content">
+                                <span class="payment-option-title cod">
+                                    <i class="fas fa-money-bill-wave cod-icon"></i> Cash on Delivery
+                                </span>
+                                <span class="payment-option-desc">Pay when you receive your order</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-place-order">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            {% for item in cart_items %}
+            <div class="summary-item">
+                <span>{{ item.name }} (x{{ item.quantity }})</span>
+                <span>{{ item.total }} PKR</span>
+            </div>
+            {% endfor %}
+
+            <div class="summary-item summary-subtotal">
+                <span>Subtotal:</span>
+                <span>{{ total_price }} PKR</span>
+            </div>
+
+            <div class="summary-item">
+                <span>Shipping:</span>
+                <span>Free</span>
+            </div>
+
+            <div class="summary-item">
+                <span>Tax:</span>
+                <span>0.00 PKR</span>
+            </div>
+
+            <div class="summary-item summary-total">
+                <span>Total:</span>
+                <span>{{ total_price }} PKR</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        AutoParts Hub © 2025 — Designed for Performance
+    </div>
+
+    <script src="{% static 'javascript/checkout.js' %}"></script>
+</body>
+
+</html>

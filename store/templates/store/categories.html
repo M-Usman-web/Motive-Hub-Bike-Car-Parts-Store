@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h2>All Categories</h2>
+
+{% for cat in categories %}
+    <div>
+        <h3>{{ cat.name }}</h3>
+    </div>
+{% empty %}
+    <p>No categories found.</p>
+{% endfor %}
+
+
+</body>
+</html>

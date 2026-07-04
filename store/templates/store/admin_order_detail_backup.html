@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order #{{ order.id }} - Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin_order_detail.css' %}">
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 Admin Panel</h2>
+                <p>Welcome, {{ admin_username }}</p>
+            </div>
+            <div class="sidebar-menu">
+                <a href="{% url 'admin_dashboard' %}" class="menu-item"><i
+                        class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+                <a href="{% url 'admin_products' %}" class="menu-item"><i
+                        class="fas fa-box"></i><span>Products</span></a>
+                <a href="{% url 'admin_orders' %}" class="menu-item active"><i
+                        class="fas fa-shopping-bag"></i><span>Orders</span></a>
+            </div>
+            <a href="{% url 'admin_logout' %}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        <div class="main-content">
+            <div class="top-bar">
+                <h1>Order #{{ order.id }} Details</h1>
+                <a href="{% url 'admin_orders' %}" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Orders</a>
+            </div>
+            <div class="order-grid">
+                <div>
+                    <div class="section">
+                        <h2>Customer Information</h2>
+                        <div class="info-row"><span class="info-label">Name:</span><span class="info-value">{{
+                                order.customer_name }}</span></div>
+                        <div class="info-row"><span class="info-label">Phone:</span><span class="info-value">{{
+                                order.customer_phone }}</span></div>
+                        <div class="info-row"><span class="info-label">Email:</span><span class="info-value">{{
+                                order.customer_email|default:"N/A" }}</span></div>
+                        <div class="info-row"><span class="info-label">Address:</span><span class="info-value">{{
+                                order.shipping_address }}</span></div>
+                        <div class="info-row"><span class="info-label">City:</span><span class="info-value">{{
+                                order.city }}</span></div>
+                    </div>
+                    <div class="section" style="margin-top:20px;">
+                        <h2>Order Items</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Type</th>
+                                    <th>Price</th>
+                                    <th>Qty</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order_items %}
+                                <tr>
+                                    <td>{{ item.item_name }}</td>
+                                    <td>{{ item.item_type|title }}</td>
+                                    <td>{{ item.item_price }} PKR</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>{{ item.subtotal }} PKR</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <div class="section">
+                        <h2>Order Summary</h2>
+                        <div class="info-row"><span class="info-label">Order ID:</span><span class="info-value">#{{
+                                order.id }}</span></div>
+                        <div class="info-row"><span class="info-label">Date:</span><span class="info-value">{{
+                                order.created_at|date:"d M, Y H:i" }}</span></div>
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span class="info-value">
+                                {% if order.status == 'pending' %}<span class="badge badge-pending">Pending</span>
+                                {% elif order.status == 'processing' %}<span
+                                    class="badge badge-processing">Processing</span>
+                                {% elif order.status == 'completed' %}<span
+                                    class="badge badge-completed">Completed</span>
+                                {% else %}<span class="badge badge-canceled">Canceled</span>{% endif %}
+                            </span>
+                        </div>
+                        <div class="info-row"><span class="info-label">Subtotal:</span><span class="info-value">{{
+                                order.subtotal }} PKR</span></div>
+                        <div class="info-row"><span class="info-label">Shipping:</span><span
+                                class="info-value">Free</span></div>
+                        <div class="info-row" style="font-weight:700;font-size:16px;"><span
+                                class="info-label">Total:</span><span class="info-value">{{ order.total }} PKR</span>
+                        </div>
+                    </div>
+                    <!-- Status update removed. Status is now read-only and shown above. -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

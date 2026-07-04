@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bike Parts</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'bike_parts.css' %}">
+</head>
+<body>
+
+
+<h1>{{ product.name }}</h1>
+<p>Price: Rs. {{ product.price }}</p>
+<img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+</body>
+</html>
+
+
+
+
+

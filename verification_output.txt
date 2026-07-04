@@ -1,0 +1,5 @@
+class="status-select {% if order.status == 'completed' %}status-completed{% elif order.status == 'canceled' %}status-canceled{% elif order.status == 'processing' %}status-processing{% else %}status-pending{% endif %}"
+<option value="pending" {% if order.status=='pending' %}selected{% endif %}>
+<option value="processing" {% if order.status=='processing' %}selected{% endif
+<option value="completed" {% if order.status=='completed' %}selected{% endif %}>
+<option value="canceled" {% if order.status=='canceled' %}selected{% endif %}>

@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About Us — AutoParts Hub: Your Trusted Parts Partner</title>
+    <link rel="stylesheet" href="{% static 'about_us.css' %}">
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="{% static 'cart.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            <img src="{% static 'bg.png' %}" alt="AutoParts Hub "><span class="logo-text">Auto Parts Hub</span>
+        </a>
+        <div class="nav-right">
+            <div class="parts-nav">
+                <a href="{% url 'home' %}" class="parts-pill">All Parts</a>
+                <a href="{% url 'car_landing' %}" class="parts-pill">Car Parts</a>
+                <a href="{% url 'bike_parts' %}" class="parts-pill">Bike Parts</a>
+                <a href="{% url 'about_us' %}" class="parts-pill active">About Us</a>
+            </div>
+            <a href="{% url 'contact' %}" class="parts-pill">Contact</a>
+
+            <!-- Cart Icon with Dropdown -->
+            <div class="cart-dropdown">
+                <a href="{% url 'cart_detail' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    {% if cart_count > 0 %}
+                    <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+                <div class="cart-dropdown-content">
+                    <p>There are <strong>{{ cart_count|default:0 }} item(s)</strong> in your cart.</p>
+                    <hr>
+                    {% for item in cart_items %}
+                    <div class="dropdown-item">
+                        {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}">
+                        {% else %}
+                        <img src="{% static 'no_image.png' %}" alt="No Image">
+                        {% endif %}
+                        <div class="item-info">
+                            <span class="item-name">{{ item.name }}</span>
+                            <span class="item-price">{{ item.quantity }} x {{ item.price }} (PKR)</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="dropdown-total">
+                        <span>Sub-Total:</span>
+                        <span>{{ total_price|default:0 }} (PKR)</span>
+                    </div>
+
+                    {% if cart_count > 0 %}
+                    <a href="{% url 'cart_detail' %}" class="btn-go-cart">GO TO CART</a>
+                    {% else %}
+                    <span class="btn-go-cart" style="opacity:0.5; cursor:not-allowed;">GO TO CART</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-link">
+                    <img src="{% static 'profile.png' %}" alt="Profile" class="profile-icon">
+                </a>
+                <div class="profile-dropdown-content">
+                    <a href="{% url 'admin_login' %}">Admin</a>
+                    <a href="{% url 'login' %}">User</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero-about">
+        <div class="container">
+            <h1>AutoParts Hub: Your Trusted Parts Partner</h1>
+            <p>We are building the future of auto parts shopping in Pakistan, one genuine product at a time.</p>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <section class="story-section">
+            <h2 class="section-title-alt">Our Story & Commitment</h2>
+            <div class="story-grid">
+                <div class="story-text">
+                    <p>AutoParts Hub was founded in 2025 with the mission of making the purchase of <strong>
+                            car and bike parts</strong> in Pakistan <strong>simple, reliable, and trustworthy</strong>.
+                        We understand how common the issue of fake and low-quality parts is. That is why our mission is
+                        to provide only <strong>genuine and high-quality auto parts</strong>.</p>
+
+                    <p>Our roots go back more than three generations. Our <strong>deep experience</strong> in this
+                        industry gives us the confidence to deliver the <strong>perfect fit and best prices</strong> for
+                        every customer. We don’t just sell parts — we take responsibility for the <strong>safety,
+                            performance, and reliability</strong> of your car or bike.</p>
+
+                    <div class="milestones">
+                        <div class="mile-card"><span>10K+</span>
+                            <p>Products in Stock</p>
+                        </div>
+                        <div class="mile-card"><span>5000+</span>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="mile-card"><span>3</span>
+                            <p>Generations of Trust</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image-wrap">
+                    <img src="{% static 'h1.png' %}" alt="Team at AutoParts Hub Warehouse" class="story-image">
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <h2 class="section-title-alt">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="icon-wrap">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To provide every vehicle owner in Pakistan with genuine and certified auto parts delivered to
+                        their doorstep.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-wrap">💡</div>
+                    <h3>Our Vision</h3>
+                    <p>To lead the auto parts industry through innovation, technology, and trust.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon-wrap">🛡️</div>
+                    <h3>Trust & Quality</h3>
+                    <p>Every part comes with an authenticity guarantee so you can drive with complete peace of mind.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-inner">
+                <h2>Ready to experience the difference?</h2>
+                <p>Start now and find the right parts for your vehicle.</p>
+                <a href="{% url 'home' %}" class="cta-btn">Start Shopping Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>AutoParts Hub</h4>
+                <p class="muted">Your trusted source for quality auto parts in Pakistan.</p>
+            </div>
+            <div>
+                <h5>Quick Links</h5>
+                <ul class="links">
+
+                    <li><a href="{% url 'home' %}">Shop</a></li>
+                    <li><a href="{% url 'about_us' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Categories</h5>
+                <ul class="links">
+                    <li><a href="{% url 'car_landing' %}">Car Parts</a></li>
+                    <li><a href="{% url 'bike_parts' %}">Bike Parts</a></li>
+
+                </ul>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <ul class="links">
+                    <li>+92 300 1234567</li>
+                    <li>info@autopartshub.pk</li>
+                    <li>Lahore, Pakistan</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">© 2025 AutoParts Hub. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+
+</html>

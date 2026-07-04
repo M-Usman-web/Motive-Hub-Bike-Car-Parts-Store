@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact Us — AutoParts Hub</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+    <link rel="stylesheet" href="{% static 'cart.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="{% url 'home' %}" class="logo" style="text-decoration:none;display:flex;align-items:center;gap:8px;">
+            <img src="{% static 'bg.png' %}" alt="AutoParts Hub "><span class="logo-text">Auto Parts Hub</span>
+        </a>
+        <div class="nav-right">
+            <div class="parts-nav">
+                <a href="{% url 'home' %}" class="parts-pill">All Parts</a>
+                <a href="{% url 'car_landing' %}" class="parts-pill">Car Parts</a>
+                <a href="{% url 'bike_parts' %}" class="parts-pill">Bike Parts</a>
+                <a href="{% url 'about_us' %}" class="parts-pill">About Us</a>
+            </div>
+            <a href="{% url 'contact' %}" class="parts-pill active">Contact</a>
+
+            <!-- Cart Icon with Dropdown -->
+            <div class="cart-dropdown">
+                <a href="{% url 'cart_detail' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    {% if cart_count > 0 %}
+                    <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+                <div class="cart-dropdown-content">
+                    <p>There are <strong>{{ cart_count|default:0 }} item(s)</strong> in your cart.</p>
+                    <hr>
+                    {% for item in cart_items %}
+                    <div class="dropdown-item">
+                        {% if item.image %}
+                        <img src="{{ item.image }}" alt="{{ item.name }}">
+                        {% else %}
+                        <img src="{% static 'no_image.png' %}" alt="No Image">
+                        {% endif %}
+                        <div class="item-info">
+                            <span class="item-name">{{ item.name }}</span>
+                            <span class="item-price">{{ item.quantity }} x {{ item.price }} (PKR)</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="dropdown-total">
+                        <span>Sub-Total:</span>
+                        <span>{{ total_price|default:0 }} (PKR)</span>
+                    </div>
+
+                    {% if cart_count > 0 %}
+                    <a href="{% url 'cart_detail' %}" class="btn-go-cart">GO TO CART</a>
+                    {% else %}
+                    <span class="btn-go-cart" style="opacity:0.5; cursor:not-allowed;">GO TO CART</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="profile-dropdown">
+                <a href="#" class="profile-link">
+                    <img src="{% static 'profile.png' %}" alt="Profile" class="profile-icon">
+                </a>
+                <div class="profile-dropdown-content">
+                    <a href="{% url 'admin_login' %}">Admin</a>
+                    <a href="{% url 'login' %}">User</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="hero">
+        <div class="container hero-inner">
+            <h2>Get In Touch</h2>
+            <p>Please tell us your issue — we are ready to help.!</p>
+        </div>
+    </section>
+
+    <main class="container main-grid">
+        <section class="contact-cards">
+            <div class="card">
+                <div class="card-icon phone">📞</div>
+                <h3>Phone</h3>
+                <p class="muted">Mon-Sat: 9AM - 8PM</p>
+                <p class="accent">+92 300 1234567</p>
+                <p class="accent">+92 321 7654321</p>
+            </div>
+            <div class="card">
+                <div class="card-icon wa">💬</div>
+                <h3>WhatsApp</h3>
+                <p class="muted">Quick Response</p>
+                <p class="accent">+92 300 1234567</p>
+                <p class="muted small">24/7 Available</p>
+            </div>
+            <div class="card">
+                <div class="card-icon mail">✉️</div>
+                <h3>Email</h3>
+                <p class="muted">Support Team</p>
+                <p class="accent small">info@autopartshub.pk</p>
+                <p class="accent small">sales@autopartshub.pk</p>
+            </div>
+            <div class="card">
+                <div class="card-icon loc">📍</div>
+                <h3>Location</h3>
+                <p class="muted">Visit Our Store</p>
+                <p class="accent small">Main Boulevard, Lahore</p>
+                <p class="muted small">Punjab, Pakistan</p>
+            </div>
+        </section>
+        <section class="contact-area">
+            <div class="form-card">
+                <h3>Send Us a Message</h3>
+                <p class="muted">Your Question and Order Details.</p>
+                <form id="contactForm" class="form-grid" onsubmit="return false;">
+                    <div class="form-row">
+                        <label>Your Name *</label>
+                        <input type="text" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-row two">
+                        <div>
+                            <label>Email *</label>
+                            <input type="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div>
+                            <label>Phone *</label>
+                            <input type="tel" name="phone" placeholder="03XX XXXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label>Subject *</label>
+                        <select name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="product-inquiry">Product Inquiry</option>
+                            <option value="order-status">Order Status</option>
+                            <option value="technical-support">Technical Support</option>
+                            <option value="bulk-order">Bulk Order</option>
+                            <option value="complaint">Complaint</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label>Message *</label>
+                        <textarea name="message" rows="5" placeholder="Enter your message in detail..."
+                            required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button id="sendBtn" class="btn-primary" type="button">Send Message</button>
+                    </div>
+                    <div id="successBox" class="success-box" hidden>
+                        <strong>Message Sent Successfully!</strong>
+                        <div>We will contact you soon.</div>
+                    </div>
+                </form>
+            </div>
+            <div class="info-stack">
+                <div class="info-card">
+                    <div class="info-head">
+                        <div class="info-icon">⏰</div>
+                        <h4>Working Hours</h4>
+                    </div>
+                    <div class="hours">
+                        <div class="hour-row"><span>Monday - Friday</span><strong>9:00 AM - 8:00 PM</strong></div>
+                        <div class="hour-row"><span>Saturday</span><strong>10:00 AM - 6:00 PM</strong></div>
+                        <div class="hour-row closed"><span>Sunday</span><strong>Closed</strong></div>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h4>Find Us Here</h4>
+                    <div class="map-wrap">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d435519.22741644845!2d74.00472!3d31.483333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1234567890"
+                            style="border:0" allowfullscreen="" loading="lazy" title="Location Map"></iframe>
+                    </div>
+                    <p class="muted small">📍 Main Boulevard, Gulberg III, Lahore, Punjab, Pakistan</p>
+                </div>
+                <div class="social-card">
+                    <h4 class="white">Follow Us</h4>
+                    <p class="muted small white">Stay connected for latest updates and offers</p>
+                    <div class="social-grid">
+                        <a class="social-btn fb" href="#">f</a>
+                        <a class="social-btn yt" href="#">▶</a>
+                        <a class="social-btn ig" href="#">⧉</a>
+                        <a class="social-btn wa" href="#">✆</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>AutoParts Hub</h4>
+                <p class="muted">Your trusted source for quality auto parts in Pakistan.</p>
+            </div>
+            <div>
+                <h5>Quick Links</h5>
+                <ul class="links">
+                    <li><a href="{% url 'about_us' %}">About Us</a></li>
+
+                </ul>
+            </div>
+            <div>
+                <h5>Categories</h5>
+                <ul class="links">
+                    <li><a href="{% url 'car_landing' %}">Car Parts</a></li>
+                    <li><a href="{% url 'bike_parts' %}">Bike Parts</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <ul class="links">
+                    <li>+92 300 1234567</li>
+                    <li>info@autopartshub.pk</li>
+                    <li>Lahore, Pakistan</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">© 2025 AutoParts Hub. All rights reserved.</div>
+        </div>
+    </footer>
+    <script>
+        // Simple client-side submit simulation
+        const sendBtn = document.getElementById('sendBtn');
+        const successBox = document.getElementById('successBox');
+        const form = document.getElementById('contactForm');
+        sendBtn.addEventListener('click', function () {
+            // basic validation
+            const formData = new FormData(form);
+            if (!formData.get('name') || !formData.get('email') || !formData.get('phone') || !formData.get('subject') || !formData.get('message')) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            // show success state
+            successBox.hidden = false;
+            form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+            setTimeout(() => {
+                // reset
+                successBox.hidden = true;
+                form.reset();
+                form.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = false);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>

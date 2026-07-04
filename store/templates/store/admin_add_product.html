@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% if edit_mode %}Edit{% else %}Add{% endif %} Product - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'admin_base.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_add_product.css' %}">
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔐 Admin Panel</h2>
+                <p>Welcome, {{ admin_username }}</p>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="{% url 'admin_dashboard' %}" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'admin_products' %}" class="menu-item active">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="{% url 'admin_orders' %}" class="menu-item">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Orders</span>
+                </a>
+            </div>
+
+            <a href="{% url 'admin_logout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <div class="main-content">
+            <div class="add-product-container">
+                <div class="page-header">
+                    <h1>{% if edit_mode %}Edit Product{% else %}Add Product{% endif %}</h1>
+                </div>
+
+                {% if edit_mode %}
+                <div class="edit-header">
+                    <p><strong>Editing:</strong> {{ form.instance.name }}</p>
+                </div>
+                {% else %}
+                <div class="type-selector">
+                    <button type="button" class="type-btn active" data-type="bike">Bike Part</button>
+                    <button type="button" class="type-btn" data-type="car">Car Part</button>
+                </div>
+                {% endif %}
+
+                <div class="form-section {% if edit_mode and product_type == 'bike_part' or not edit_mode %}active{% endif %}"
+                    id="bike-form">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_type" value="bike_part">
+
+                        <div class="form-group">
+                            <label for="bike_name">Product Name *</label>
+                            <input type="text" id="bike_name" name="name" required
+                                value="{% if edit_mode %}{{ form.instance.name }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_model">Bike Model *</label>
+                            <select id="bike_model" name="bike_model" required>
+                                <option value="">Select Bike Model</option>
+                                <option value="70" {% if form.instance.bike_model == "70" %}selected{% endif %}>70cc</option>
+                                <option value="125" {% if form.instance.bike_model == "125" %}selected{% endif %}>125cc</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_brand">Brand *</label>
+                            <input type="text" id="bike_brand" name="brand" required
+                                value="{% if edit_mode %}{{ form.instance.brand }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_category">Part Category *</label>
+                            <select id="bike_category" name="part_category" required>
+                                <option value="">Select Category</option>
+                                <option value="Seat" {% if edit_mode and form.instance.part_category == 'Seat' %}selected{% endif %}>Seat</option>
+                                <option value="Meter" {% if edit_mode and form.instance.part_category == 'Meter' %}selected{% endif %}>Meter</option>
+                                <option value="Headlight" {% if edit_mode and form.instance.part_category == 'Headlight' %}selected{% endif %}>Headlight</option>
+                                <option value="Fuel Tank" {% if edit_mode and form.instance.part_category == 'Fuel Tank' %}selected{% endif %}>Fuel Tank</option>
+                                <option value="Indicators" {% if edit_mode and form.instance.part_category == 'Indicators' %}selected{% endif %}>Indicators</option>
+                                <option value="Backlight" {% if edit_mode and form.instance.part_category == 'Backlight' %}selected{% endif %}>Backlight</option>
+                                <option value="Rear Tyre" {% if edit_mode and form.instance.part_category == 'Rear Tyre' %}selected{% endif %}>Rear Tyre</option>
+                                <option value="Front Tyre" {% if edit_mode and form.instance.part_category == 'Front Tyre' %}selected{% endif %}>Front Tyre</option>
+                                <option value="Silencer" {% if edit_mode and form.instance.part_category == 'Silencer' %}selected{% endif %}>Silencer</option>
+                                <option value="Chain Set" {% if edit_mode and form.instance.part_category == 'Chain Set' %}selected{% endif %}>Chain Set</option>
+                                <option value="Mudguard" {% if edit_mode and form.instance.part_category == 'Mudguard' %}selected{% endif %}>Mudguard</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_price">Price (PKR) *</label>
+                            <input type="number" id="bike_price" name="price" step="0.01" min="0" required
+                                value="{% if edit_mode %}{{ form.instance.price }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_stock">Stock *</label>
+                            <input type="number" id="bike_stock" name="stock" min="0" required
+                                value="{% if edit_mode %}{{ form.instance.stock }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bike_image">Product Image</label>
+                            <input type="file" id="bike_image" name="image" accept="image/*">
+                            {% if edit_mode and form.instance.image %}
+                            <p class="current-image">Current: {{ form.instance.image.name }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="{% url 'admin_products' %}" class="btn-back">Back</a>
+                            <button type="submit" class="btn-submit">Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-section {% if edit_mode and product_type == 'car_part' %}active{% endif %}"
+                    id="car-form">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_type" value="car_part">
+
+                        <div class="form-group">
+                            <label for="car_name">Product Name *</label>
+                            <input type="text" id="car_name" name="name" required
+                                value="{% if edit_mode %}{{ form.instance.name }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_model">Car Model *</label>
+                            <select id="car_model" name="car_model" required>
+                                <option value="">Select Car Model</option>
+                                <option value="Sedan" {% if edit_mode and form.instance.car_model == 'Sedan' %}selected{% endif %}>Sedan</option>
+                                <option value="Hatchback" {% if edit_mode and form.instance.car_model == 'Hatchback' %}selected{% endif %}>Hatchback</option>
+                                <option value="SUV" {% if edit_mode and form.instance.car_model == 'SUV' %}selected{% endif %}>SUV</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_brand">Brand *</label>
+                            <input type="text" id="car_brand" name="brand" required
+                                value="{% if edit_mode %}{{ form.instance.brand }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_category">Part Category *</label>
+                            <select id="car_category" name="part_category" required>
+                                <option value="">Select Category</option>
+                                <option value="headlight" {% if edit_mode and form.instance.part_category == 'headlight' %}selected{% endif %}>Headlight</option>
+                                <option value="frontBumper" {% if edit_mode and form.instance.part_category == 'frontBumper' %}selected{% endif %}>Front Bumper</option>
+                                <option value="frontWheel" {% if edit_mode and form.instance.part_category == 'frontWheel' %}selected{% endif %}>Front Wheel</option>
+                                <option value="sideMirrorLeft" {% if edit_mode and form.instance.part_category == 'sideMirrorLeft' %}selected{% endif %}>Side Mirror Left</option>
+                                <option value="sideMirrorRight" {% if edit_mode and form.instance.part_category == 'sideMirrorRight' %}selected{% endif %}>Side Mirror Right</option>
+                                <option value="tailLight" {% if edit_mode and form.instance.part_category == 'tailLight' %}selected{% endif %}>Tail Light</option>
+                                <option value="frontDoor" {% if edit_mode and form.instance.part_category == 'frontDoor' %}selected{% endif %}>Front Door</option>
+                                <option value="Tyre" {% if edit_mode and form.instance.part_category == 'Tyre' %}selected{% endif %}>Tyre</option>
+                                <option value="Alloy rims" {% if edit_mode and form.instance.part_category == 'Alloy rims' %}selected{% endif %}>Alloy rims</option>
+                                <option value="backBumper" {% if edit_mode and form.instance.part_category == 'backBumper' %}selected{% endif %}>Back Bumper</option>
+                                <option value="trunk" {% if edit_mode and form.instance.part_category == 'trunk' %}selected{% endif %}>Trunk</option>
+                                <option value="hood" {% if edit_mode and form.instance.part_category == 'hood' %}selected{% endif %}>Hood</option>
+                                <option value="backDoor" {% if edit_mode and form.instance.part_category == 'backDoor' %}selected{% endif %}>Back Door</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_price">Price (PKR) *</label>
+                            <input type="number" id="car_price" name="price" step="0.01" min="0" required
+                                value="{% if edit_mode %}{{ form.instance.price }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_stock">Stock *</label>
+                            <input type="number" id="car_stock" name="stock" min="0" required
+                                value="{% if edit_mode %}{{ form.instance.stock }}{% endif %}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="car_image">Product Image</label>
+                            <input type="file" id="car_image" name="image" accept="image/*">
+                            {% if edit_mode and form.instance.image %}
+                            <p class="current-image">Current: {{ form.instance.image.name }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="{% url 'admin_products' %}" class="btn-back">Back</a>
+                            <button type="submit" class="btn-submit">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+    <script src="{% static 'javascript/admin_add_product.js' %}"></script>
+
+</body>
+
+</html>

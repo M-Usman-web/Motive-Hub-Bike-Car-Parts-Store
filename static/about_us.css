@@ -1,0 +1,368 @@
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    background: #f8f9fa;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* NAVBAR (Inherited from Home, but ensuring styles here) */
+.navbar {
+    background: #0b4d9a;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+}
+
+.navbar .logo {
+    display: flex;
+    background: transparent;
+    align-items: center;
+    padding: 5px 0;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 24px;
+    text-decoration: none;
+    color: white;
+}
+
+.navbar .logo img {
+    height: 64px;
+    width: auto;
+    display: block;
+}
+
+.nav-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.parts-nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.parts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: rgb(5, 27, 138);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.parts-pill.active {
+    background: linear-gradient(180deg, #4e8aff, #2d6ff8);
+    color: rgb(5, 27, 138);
+}
+
+/* HERO SECTION */
+.hero-about {
+    background: linear-gradient(135deg, #0b4d9a 0%, #002b5e 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin-bottom: 60px;
+}
+
+.hero-about h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero-about p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* STORY SECTION */
+.story-section {
+    margin-bottom: 80px;
+}
+
+.section-title-alt {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #0b4d9a;
+    margin-bottom: 40px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.story-text p {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.story-image-wrap {
+    text-align: center;
+}
+
+.story-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* MILESTONES */
+.milestones {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.mile-card {
+    text-align: center;
+}
+
+.mile-card span {
+    display: block;
+    font-size: 32px;
+    font-weight: 900;
+    color: #0b4d9a;
+}
+
+.mile-card p {
+    font-size: 14px;
+    margin: 0;
+    color: #777;
+    font-weight: 600;
+}
+
+/* VALUES SECTION */
+.mission-section {
+    margin-bottom: 80px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.value-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-color: #0b4d9a;
+}
+
+.icon-wrap {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.value-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #0b4d9a;
+}
+
+.value-card p {
+    color: #666;
+    font-size: 16px;
+}
+
+/* CTA SECTION */
+.cta-section {
+    background: #0b4d9a;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 20px;
+    margin-bottom: 80px;
+}
+
+.cta-inner h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.cta-inner p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta-btn {
+    display: inline-block;
+    background: white;
+    color: #0b4d9a;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: #f1f5f9;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.site-footer {
+    background: #082044;
+    color: #aaa;
+    padding: 60px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.site-footer h4 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.site-footer h5 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.links li {
+    margin-bottom: 10px;
+}
+
+.links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* TABLET (Max-width: 1024px) */
+@media (max-width: 1024px) {
+    .story-grid {
+        grid-template-columns: 1fr;
+        /* Stack vertically */
+        text-align: center;
+    }
+
+    .story-image-wrap {
+        margin-top: 30px;
+    }
+
+    .milestones {
+        justify-content: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        /* 2 columns for footer */
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-right,
+    .parts-nav {
+        justify-content: center;
+    }
+}
+
+/* MOBILE (Max-width: 768px) */
+@media (max-width: 768px) {
+    .hero-about h1 {
+        font-size: 32px;
+    }
+
+    .section-title-alt {
+        font-size: 26px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        /* 1 column */
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        /* 1 column footer */
+        text-align: center;
+    }
+
+    .cta-inner h2 {
+        font-size: 28px;
+    }
+
+    .parts-pill {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .milestones {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

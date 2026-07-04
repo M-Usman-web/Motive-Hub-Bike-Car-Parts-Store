@@ -1,0 +1,18 @@
+TYRES:
+============================================================
+ID: 14
+Name: Continental Tyre 16 Inch - Each - Honda Civic
+Category: [frontWheel]
+------------------------------------------------------------
+
+
+RIMS:
+============================================================
+ID: 16
+Name: 12 Inch Aftermarket Black & Red Racing Star Alloy Rim
+Category: [rearWheel]
+------------------------------------------------------------
+ID: 17
+Name: Toyota Corolla OEM Alloy Rim 15 Inches (Set of 4) - Model 2016-2022
+Category: [rearWheel]
+------------------------------------------------------------

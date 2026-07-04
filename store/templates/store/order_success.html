@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful - AutoParts Hub</title>
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="{% static 'cart.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'order_success.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="{% static 'bg.png' %}" alt="AutoParts Hub "><span class="logo-text">Auto Parts Hub</span>
+        </div>
+        <div class="nav-right">
+            <div class="parts-nav">
+                <a href="{% url 'home' %}" class="parts-pill">All Parts</a>
+                <a href="{% url 'car_landing' %}" class="parts-pill">Car Parts</a>
+                <a href="{% url 'bike_parts' %}" class="parts-pill">Bike Parts</a>
+                <a href="{% url 'about_us' %}" class="parts-pill">About Us</a>
+            </div>
+            <a href="{% url 'contact' %}" class="parts-pill">Contact</a>
+            <div class="cart-dropdown">
+                <a href="{% url 'cart_detail' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+            </div>
+            <a href="{% url 'login' %}"><img src="{% static 'profile.png' %}" alt="Profile" class="profile-icon"></a>
+        </div>
+    </div>
+
+    <div class="success-container">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for your order. We have received your order and will process it soon.</p>
+
+
+
+        {% if order %}
+        <div class="order-info">
+            <h3>Order Details</h3>
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Customer Name:</strong> {{ order.customer_name }}</p>
+            <p><strong>Phone:</strong> {{ order.customer_phone }}</p>
+            <p><strong>Shipping Address:</strong> {{ order.shipping_address }}, {{ order.city }} </p>
+            <p><strong>Total Amount:</strong> {{ order.total }} PKR</p>
+            <p><strong>Status:</strong> <span style="color: #ff9800;">{{ order.get_status_display }}</span></p>
+        </div>
+        {% else %}
+        <div class="order-info">
+            <h3>Order Details</h3>
+            <p style="color: red;">Order not found. Please contact support if you paid but do not see your order details.</p>
+        </div>
+        {% endif %}
+
+    
+
+        <p>You will receive a confirmation call shortly. </p>
+
+        <a href="{% url 'home' %}" class="btn-home">
+            <i class="fas fa-home"></i> Continue Shopping
+        </a>
+    </div>
+
+    <div class="footer">
+        AutoParts Hub © 2025 — Designed for Performance
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+{% load static %}
+<p>There are <strong>{{ cart_count|default:0 }} item(s)</strong> in your cart.</p>
+<hr>
+{% for item in cart_items %}
+<div class="dropdown-item">
+    {% if item.image %}
+    <img src="{{ item.image }}" alt="{{ item.name }}">
+    {% else %}
+    <img src="{% static 'no_image.png' %}" alt="No Image">
+    {% endif %}
+    <div class="item-info">
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-price">{{ item.quantity }} x {{ item.price|floatformat:-2 }} (PKR)</span>
+    </div>
+</div>
+{% endfor %}
+
+<div class="dropdown-total">
+    <span>Sub-Total:</span>
+    <span>{{ total_price|default:0|floatformat:-2 }} (PKR)</span>
+</div>
+
+{% if cart_count > 0 %}
+<a href="{% url 'cart_detail' %}" class="btn-go-cart">GO TO CART</a>
+{% else %}
+<span class="btn-go-cart" style="opacity:0.5; cursor:not-allowed;">GO TO CART</span>
+{% endif %}

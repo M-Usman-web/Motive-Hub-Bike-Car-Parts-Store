@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+</html>
+<body>
+    
+   <h2>Choose a Part Category</h2>
+
+{% for s in subs %}
+<a href="{% url 'products' s.id %}">
+    <div class="box">{{ s.name }}</div>
+</a>
+{% endfor %}
+<h1>Car Parts - Manufacturers</h1>
+
+    {% if subs %}
+        {% for s in subs %}
+            <div style="border: 1px solid #ccc; padding: 15px; margin: 10px;">
+                <h3>{{ s.name }}</h3> 
+                <a href="{% url 'products' sub_id=s.id %}">View {{ s.name }} Products</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No subcategories (manufacturers/brands) found for this category yet.</p>
+    {% endif %}
+
+
+</body>

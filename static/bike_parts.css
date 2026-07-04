@@ -1,0 +1,336 @@
+/* BASIC */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #cfd3dc;
+}
+
+/* BIKE IMAGE SECTION */
+.bike-container {
+    position: relative;
+    width: 1305px;
+    margin: auto;
+    max-width: 100%;
+    /* Responsive width */
+}
+
+.bike-container img {
+    width: 1305px;
+    height: auto;
+    display: block;
+    max-width: 100%;
+    /* Responsive image */
+}
+
+/* LABEL TAGS */
+.label {
+    cursor: pointer;
+    position: absolute;
+    padding: 5px 10px;
+    background: white;
+    border: 2px solid black;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Positions */
+#meter {
+    top: 65px;
+    left: 882px;
+}
+
+#headlight {
+    top: 110px;
+    left: 920px;
+}
+
+#indicators {
+    top: 200px;
+    left: 1050px;
+}
+
+#fuel-tank {
+    top: 90px;
+    left: 620px;
+}
+
+#seat {
+    top: 85px;
+    left: 370px;
+}
+
+#backlight {
+    top: 160px;
+    left: 200px;
+}
+
+#rear-tyre {
+    top: 460px;
+    left: 200px;
+}
+
+#chainset {
+    top: 550px;
+    left: 500px;
+}
+
+#mudguard {
+    top: 300px;
+    left: 1135px;
+}
+
+#silencer {
+    top: 555px;
+    left: 300px;
+}
+
+#front-tyre {
+    top: 445px;
+    left: 1050px;
+}
+
+/* PARTS GRID */
+#parts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* Category results container */
+#parts-container-category {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* PART CARD */
+.part-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #b9b9b9;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: 0.2s ease-in-out;
+    max-width: 300px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    height: auto;
+    width: 100%;
+    /* Ensure full width in grid cell */
+    box-sizing: border-box;
+    /* Include padding in width */
+    overflow: hidden;
+}
+
+.part-card:hover {
+    transform: scale(1.03);
+}
+
+/* IMAGE */
+.part-card img {
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto 12px auto;
+}
+
+/* Stronger selectors for results containers */
+#parts-container .part-card img,
+#parts-container-category .part-card img {
+    width: 170px !important;
+    max-width: 170px !important;
+    height: auto !important;
+}
+
+/* ADD TO CART BUTTON */
+.add-cart-btn {
+    display: inline-block;
+    background: #0b4d9a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+    border: none;
+    margin-top: 0;
+}
+
+.add-cart-btn:hover {
+    background: #083b79;
+}
+
+.add-cart-btn:disabled {
+    background: #777;
+    border-color: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Bottom section */
+.bottom-section {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* SEARCH & FILTERS */
+.search-heading-container {
+    max-width: 1100px;
+    margin: 20px auto 6px;
+    text-align: left;
+    padding: 0 20px;
+    /* Responsive padding */
+}
+
+.search-heading-title {
+    color: #0b4d9a;
+    margin: 0 0 6px;
+}
+
+.filter-group-model {
+    width: 220px;
+}
+
+.filter-label {
+    display: block;
+    font-weight: 700;
+    color: #0b4d9a;
+    margin-bottom: 6px;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 2px solid #d0d5dd;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e6e9ef;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.search-btn {
+    background: #0b4d9a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.image-heading-container {
+    max-width: 1100px;
+    margin: 6px auto 10px;
+    text-align: left;
+    padding: 0 20px;
+    
+}
+
+.image-heading-title {
+    color: #0b4d9a;
+    margin: 0;
+    
+}
+
+#parts-container,
+#parts-container-category {
+    max-width: 1200px;
+    margin: 14px auto 18px;
+}
+
+.filters-box {
+    align-items: flex-end;
+}
+
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* TABLET & SMALLER DESKTOP (Max-width: 1350px) */
+@media (max-width: 1350px) {
+    .bike-container {
+        overflow-x: auto;
+        /* Allow scrolling for large diagram */
+        width: 100%;
+    }
+
+    /* Hide labels on smaller screens if they don't scale well, 
+       OR keep scroll. Here we keep scroll for functionality */
+}
+
+/* TABLET (Max-width: 1024px) */
+@media (max-width: 1024px) {
+
+    #parts-container,
+    #parts-container-category {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns */
+        padding: 20px;
+    }
+
+    .filter-group-model {
+        width: 100%;
+        /* Full width filters */
+        margin-bottom: 10px;
+    }
+
+    .filters-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* MOBILE (Max-width: 768px) */
+@media (max-width: 768px) {
+
+    #parts-container,
+    #parts-container-category {
+        grid-template-columns: 1fr;
+        /* 1 column */
+        padding: 15px;
+    }
+
+    .part-card {
+        max-width: 100%;
+        /* Full width card */
+        height: auto;
+        /* Flexible height on mobile */
+        min-height: 450px;
+    }
+
+    .bike-container {
+        display: none;
+        /* Hide interactive diagram on mobile - too complex */
+    }
+
+    /* Show a message or alternative navigation for mobile users instead of diagram */
+    .image-heading-container::after {
+        content: " (Use search or filters below)";
+        font-size: 14px;
+        color: #666;
+    }
+
+    .search-heading-container,
+    .image-heading-container {
+        text-align: center;
+    }
+}

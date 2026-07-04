@@ -1,0 +1,360 @@
+/* contact.css - AutoParts Hub contact UI */
+:root {
+    --bg-1: #f7fafc;
+    --blue-900: #0f1724;
+    --accent-blue: #1e3a8a;
+    --muted: #6b7280;
+    --card-bg: #ffffff;
+    --radius: 14px;
+    --container-w: 1150px;
+}
+
+/* COMMON BODY & CONTAINER STYLES (No change) */
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, var(--bg-1), #eef2f7);
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: var(--container-w);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+
+/* Hero (Removed padding-top to bring it closer to the new fixed navbar) */
+.hero {
+    padding: 48px 0;
+    background: linear-gradient(90deg, #1e4db2, #1b6ad6);
+    color: white;
+    text-align: center;
+    padding-top: 80px;
+    /* New padding for fixed navbar */
+    height: auto;
+    /* Override home.css height */
+    display: block;
+    /* Override home.css flex display */
+}
+
+.hero h2 {
+    margin: 0;
+    font-size: 34px
+}
+
+.hero p {
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.9)
+}
+
+/* main layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+    margin-top: -40px
+}
+
+/* left cards */
+.contact-cards {
+    display: grid;
+    gap: 18px
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.card h3 {
+    margin: 0 0 6px 0
+}
+
+.card .muted {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px
+}
+
+.card .accent {
+    color: var(--accent-blue);
+    font-weight: 700
+}
+
+.card .small {
+    font-size: 12px;
+    color: #6b7280
+}
+
+/* contact-area (right) */
+.contact-area {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px
+}
+
+.form-card {
+    background: var(--card-bg);
+    padding: 26px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06)
+}
+
+.form-card h3 {
+    margin: 0 0 6px 0
+}
+
+.form-card .muted {
+    color: var(--muted);
+    margin-bottom: 14px
+}
+
+/* form layout */
+.form-grid .form-row {
+    margin-bottom: 14px
+}
+
+.form-grid input[type="text"],
+.form-grid input[type="email"],
+.form-grid input[type="tel"],
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e6e9ef;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+}
+
+.form-grid input:focus,
+.form-grid textarea:focus,
+.form-grid select:focus {
+    box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+    border-color: var(--accent-blue)
+}
+
+/* two column row */
+.form-row.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+/* button */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #1f62c8, #2159d1);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 0;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(31, 97, 200, 0.18);
+}
+
+/* success box */
+.success-box {
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 10px
+}
+
+/* info stack on right */
+.info-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px
+}
+
+.info-card {
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.05)
+}
+
+.info-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px
+}
+
+.info-icon {
+    background: #ebf8ff;
+    padding: 8px;
+    border-radius: 10px
+}
+
+/* hours rows */
+.hours .hour-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 8px
+}
+
+.hours .closed {
+    background: #fff6f6;
+    color: #ef4444
+}
+
+/* map area */
+.map-wrap {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden
+}
+
+.map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+/* social card */
+.social-card {
+    padding: 20px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1f62c8, #7b3bd3);
+    color: white
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    text-decoration: none;
+    font-weight: 700
+}
+
+/* footer */
+.site-footer {
+    background: #0b0f17;
+    color: #cbd5e1;
+    padding: 40px 0 16px
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px
+}
+
+.footer-grid h5,
+h4 {
+    color: white;
+    margin-bottom: 8px
+}
+
+.links {
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+.links li {
+    margin-bottom: 8px
+}
+
+.links a {
+    color: var(--muted);
+    text-decoration: none
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 14px 0;
+    margin-top: 18px;
+    text-align: center;
+    color: #94a3b8
+}
+
+/* responsive */
+@media (max-width: 980px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-bottom: 30px
+    }
+
+    .contact-cards {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    /* Navbar responsive fix REMOVED to rely on home.css */
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-cards {
+        grid-template-columns: 1fr
+    }
+
+    /* .navbar .logo{font-size:18px} REMOVED */
+    .hero h2 {
+        font-size: 28px
+    }
+
+    .form-row.two {
+        grid-template-columns: 1fr
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr
+    }
+
+    .container {
+        padding: 0 14px
+    }
+
+    /* .parts-nav{flex-wrap: wrap;} REMOVED */
+    /* .parts-pill{padding: 8px 16px; font-size: 14px;} REMOVED */
+}

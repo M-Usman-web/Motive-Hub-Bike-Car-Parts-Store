@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+</html>
+<body>
+    
+<!-- store/templates/store/products.html -->
+<h2>Products (All)</h2>
+
+{% for p in products %}
+  <div>
+    <p><b>{{ p.name }}</b> — {{ p.price }}</p>
+    <p style="color: gray;">(Image Placeholder)</p>
+  </div>
+{% empty %}
+  <p>No products found.</p>
+{% endfor %}
+
+
+
+</body>

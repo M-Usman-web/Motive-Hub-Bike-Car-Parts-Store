@@ -1,0 +1,41 @@
+[
+  {
+    "model": "store.carpart",
+    "pk": 1,
+    "fields": {
+      "name": "Left Side Mirror",
+      "car_model": "Sedan",
+      "part_category": "sideMirrorLeft",
+      "price": 4500,
+      "brand": "Generic",
+      "image": "",
+      "stock": 8
+    }
+  },
+  {
+    "model": "store.carpart",
+    "pk": 2,
+    "fields": {
+      "name": "Right Side Mirror",
+      "car_model": "Sedan",
+      "part_category": "sideMirrorRight",
+      "price": 4500,
+      "brand": "Generic",
+      "image": "",
+      "stock": 6
+    }
+  },
+  {
+    "model": "store.carpart",
+    "pk": 3,
+    "fields": {
+      "name": "Front Headlight Assembly",
+      "car_model": "Sedan",
+      "part_category": "headlight",
+      "price": 8500,
+      "brand": "AutoLight",
+      "image": "",
+      "stock": 4
+    }
+  }
+]
